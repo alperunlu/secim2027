@@ -1,19 +1,29 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View, ActivityIndicator, Platform } from 'react-native';
+import { StyleSheet, View, ActivityIndicator, Platform, Share } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { WebView } from 'react-native-webview';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import * as Sharing from 'expo-sharing';
 import * as SplashScreen from 'expo-splash-screen';
+import * as StoreReview from 'expo-store-review';
 import { File, Paths } from 'expo-file-system';
 
 import { GAME_HTML } from './game-html';
 import { makeBridge } from './bridge';
 
-/* Oyunun kalıcı tuttuğu iki anahtar (index.html: SAVE_KEY, AUDIO_KEY).
-   Tohumlama bunlarla sınırlı; WebView'a gereksiz veri taşımıyoruz. */
-const KEYS = ['secim2027_save_v4', 'secim2027_audio'];
+/* Oyunun kalıcı tuttuğu tüm anahtarlar (index.html).
+   Tohumlama bunlarla sınırlı; WebView açılmadan AsyncStorage'dan yüklenir. */
+const KEYS = [
+  'secim2027_save_v4',
+  'secim2027_audio',
+  'secim27-rozet',
+  'secim27-oynanan',
+  'secim27-yazi',
+  'secim2027_ipuc_v1',
+  'secim27-arsiv',
+  'secim27-review',
+];
 
 /* Sayfanın kendi origin'i olsun: göreli hiçbir istek yok ama tanımlı bir
    origin, WKWebView'ın depolama ve güvenlik davranışını öngörülebilir kılar. */
@@ -74,7 +84,12 @@ export default function App() {
 
     if (msg.type === 'share') {
       try {
-        if (!msg.b64) return;
+        if (!msg.b64) {
+          if (msg.text) {
+            await Share.share({ message: String(msg.text) });
+          }
+          return;
+        }
         const file = new File(Paths.cache, 'secim2027-sonuc.png');
         try {
           if (file.exists) file.delete();
@@ -87,6 +102,15 @@ export default function App() {
             dialogTitle: 'Seçim 2027 · Sonuç',
             UTI: 'public.png',
           });
+        }
+      } catch (e) {}
+      return;
+    }
+
+    if (msg.type === 'review') {
+      try {
+        if (await StoreReview.hasAction()) {
+          await StoreReview.requestReview();
         }
       } catch (e) {}
       return;
@@ -137,7 +161,12 @@ export default function App() {
         domStorageEnabled
         setSupportMultipleWindows={false}
         // Metin seçimi/uzun basma menüsü oyun hissini bozuyor.
-        {...(Platform.OS === 'ios' ? { allowsLinkPreview: false } : {})}
+        {...(Platform.OS === 'ios'
+          ? {
+              allowsLinkPreview: false,
+              onContentProcessDidTerminate: () => webRef.current?.reload(),
+            }
+          : {})}
       />
     </View>
   );

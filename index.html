@@ -6672,6 +6672,137 @@ h1, h2, h3, .dossier-title, #d-title, #end-title {
   display: block;
 }
 
+/* Seçim Arşivi / Kariyer İstatistikleri */
+#arsiv-kutu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 14, 6, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ad-ease);
+}
+#arsiv-kutu.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+#arsiv-kutu.open .rz-sayfa {
+  transform: none;
+}
+.ar-ozet {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--ad-murekkep);
+}
+.ar-kutu {
+  background: rgba(43, 35, 24, 0.06);
+  border: 1px solid rgba(43, 35, 24, 0.2);
+  padding: 0.5rem 0.35rem;
+  text-align: center;
+}
+.ar-kutu b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ad-murekkep);
+  line-height: 1.15;
+}
+.ar-kutu small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--ad-murekkep-2);
+  margin-top: 0.2rem;
+}
+.ar-liste {
+  display: flex;
+  flex-direction: column;
+}
+.ar-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.2rem;
+  border-bottom: 1px solid rgba(43, 35, 24, 0.18);
+}
+.ar-sol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.ar-ust {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.ar-nokta {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.ar-ust b {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--ad-murekkep);
+}
+.ar-sol small {
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  color: var(--ad-murekkep-2);
+}
+.ar-sol em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--ad-murekkep-2);
+}
+.ar-sag {
+  text-align: right;
+  flex: 0 0 auto;
+}
+.ar-oy {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ad-murekkep);
+}
+.ar-damga {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.35rem;
+  border: 1px solid var(--ad-murekkep-2);
+  color: var(--ad-murekkep-2);
+  margin-top: 0.15rem;
+}
+.ar-damga.win {
+  border-color: var(--ad-kizil);
+  color: var(--ad-kizil);
+}
+.ar-bos {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ad-murekkep-2);
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
 .muhur small {
   display: block;
   margin-top: 0.3rem;
@@ -9792,6 +9923,7 @@ body:has(#screen-end.active) .notice {
     </div>
     <div class="tl-alt">
       <button class="km-sifirla" id="btn-rozet" onclick="rozetAc()">Rozetler</button>
+      <button class="km-sifirla" id="btn-arsiv" onclick="arsivAc()">Seçim Arşivi</button>
       <button class="km-sifirla" onclick="ipucSifirla()" hidden>İpuçlarını sıfırla</button>
     </div>
   </div>
@@ -29806,6 +29938,51 @@ EVENTS.push(
     ],
   },
   {
+    id: "dg_diploma_yol",
+    only: ["degisim"],
+    cat: "KRİZ",
+    once: true,
+    requires: {
+      flag: "dg_aday_tutuklu",
+    },
+    title: "Diploma Düğümü",
+    body: "Adayınızın üniversite diplomasının iptali, itirazlara rağmen henüz kaldırılmadı. Hukukçular takvim daralmadan bir B planı şart diyor. Masada üç ayrı yol var.",
+    opts: [
+      {
+        t: "Açıköğretimden hızlandırılmış kayıt ve sınav takvimi zorla",
+        d: "Sosyal medyada fırtına koparır, tabanı güldürür ama rakipler 'sınavla adaylık' diye yüklenir.",
+        fx: {
+          oy: 0.35,
+          sos: 7,
+          med: -2,
+          sad: 2,
+          but: -2,
+        },
+      },
+      {
+        t: "Yurtdışından eşdeğer diploma ve denklik başvurusu yap",
+        d: "Hukuki kapı aralamaya çalışırsınız ama denklik süreci ve masraf ağır.",
+        fx: {
+          oy: 0.25,
+          med: 2,
+          mut: 1,
+          but: -6,
+          risk: true,
+        },
+      },
+      {
+        t: "Alternatif diploma aramayı reddet, iptali yargıda ve meydanda zorla",
+        d: "İlkesel duruş tabanı kenetler ama YSK önündeki engel olduğu gibi kalır.",
+        fx: {
+          oy: 0.42,
+          sad: 6,
+          sos: 3,
+          med: 1,
+        },
+      },
+    ],
+  },
+  {
     id: "dg_aday2a",
     only: ["degisim"],
     cat: "KRİZ",
@@ -31935,7 +32112,15 @@ function loadSave() {
       mitingSayi: d.mitingSayi && typeof d.mitingSayi === "object" ? d.mitingSayi : {},
       lastWeek: num(d.lastWeek, -1),
       lastCat: d.lastCat || "",
-      pendingEv: typeof d.pendingEv === "string" ? d.pendingEv : null,
+      pendingEv:
+        typeof d.pendingEv === "string"
+          ? d.pendingEv
+          : d.pendingEv &&
+              typeof d.pendingEv === "object" &&
+              d.pendingEv.title &&
+              Array.isArray(d.pendingEv.opts)
+            ? d.pendingEv
+            : null,
       awaitingClose: !!d.awaitingClose,
       tickerLog: Array.isArray(d.ticker) ? d.ticker : [],
       newsSeq: num(d.newsSeq, 0),
@@ -32836,15 +33021,33 @@ function wireSheetSwipe() {
   });
 }
 let noticeTimer = null;
+const noticeQueue = [];
+let noticeActive = false;
+function noticeFlush() {
+  const el = document.getElementById("notice");
+  if (!el || !noticeQueue.length) {
+    noticeActive = false;
+    return;
+  }
+  noticeActive = true;
+  const item = noticeQueue.shift();
+  el.querySelector(".notice-msg").textContent = item.msg;
+  el.className = "notice open" + (item.kind ? " " + item.kind : "");
+  haptic(item.kind === "warn" ? [8, 40, 8] : 8);
+  sfx(item.kind === "warn" ? "tick2" : "tick");
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => {
+    el.classList.remove("open");
+    noticeTimer = setTimeout(noticeFlush, 220);
+  }, 2400);
+}
 function notice(msg, kind) {
   const el = document.getElementById("notice");
   if (!el) return;
-  el.querySelector(".notice-msg").textContent = msg;
-  el.className = "notice open" + (kind ? " " + kind : "");
-  haptic(kind === "warn" ? [8, 40, 8] : 8);
-  sfx(kind === "warn" ? "tick2" : "tick");
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => el.classList.remove("open"), 2600);
+  const last = noticeQueue[noticeQueue.length - 1];
+  if (last && last.msg === msg) return;
+  noticeQueue.push({ msg, kind });
+  if (!noticeActive) noticeFlush();
 }
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
@@ -32877,6 +33080,7 @@ function refreshTitle() {
     oz.textContent = t;
   }
   rozetSayaci();
+  arsivSayaci();
   titleAtlasCiz();
   titleKartCiz();
 }
@@ -34721,12 +34925,16 @@ function orderOpts(ev, list) {
 }
 function renderDailyEvent() {
   if (typeof mitingAsamaIptal === "function") mitingAsamaIptal();
-  let ev = S.pendingEv ? EVENTS.find((e) => e.id === S.pendingEv) : null;
+  let ev = S.pendingEv
+    ? typeof S.pendingEv === "string"
+      ? EVENTS.find((e) => e.id === S.pendingEv)
+      : S.pendingEv
+    : null;
   if (!ev) {
     ev = chooseDailyEvent();
     S.lastCat = ev.cat;
     if (ev.id && !ev.id.startsWith("_")) S.usedIds.push(ev.id);
-    S.pendingEv = ev.id || null;
+    S.pendingEv = ev.id && EVENTS.some((e) => e.id === ev.id) ? ev.id : ev;
     saveGame();
   }
   const isCrisis = ["KRİZ", "SKANDAL", "FİNAL", "RAKİP"].includes(ev.cat);
@@ -40127,6 +40335,8 @@ function showEnd() {
     if (totalMiting >= 5) gcAchievement("s27_rallies5");
   }
   oynananIttifakiKaydet();
+  arsivKaydet(R, stmp, regWon, SEAT);
+  if (!RA && (S.coalResult ? S.coalResult.won : R.won)) degerlendirmeIste();
   const cta = document.getElementById("end-cta");
   cta.innerHTML = "";
   const coalAv = RA;
@@ -40183,7 +40393,120 @@ function baskaIttifakla(pid) {
   const idx = PARTIES.findIndex((p) => p.id === pid);
   if (idx >= 0) gotoParty(idx);
 }
-const MAGAZA_BAGLANTISI = "";
+const ARSIV_KEY = "secim27-arsiv";
+const ARSIV_MAX = 40;
+function arsivler() {
+  try {
+    const a = JSON.parse(localStorage.getItem(ARSIV_KEY) || "[]");
+    return Array.isArray(a) ? a : [];
+  } catch (e) {
+    return [];
+  }
+}
+function arsivKaydet(R, stmp, regWon, SEAT) {
+  if (!S || !S.me || !R) return;
+  if (!S.arsivId) S.arsivId = Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+  const cr = S.coalResult;
+  const seatsMap = SEAT && typeof SEAT === "object" ? SEAT : allocateSeats(FINAL.rows);
+  const entry = {
+    id: S.arsivId,
+    ts: Date.now(),
+    pid: S.me.id,
+    party: S.me.name,
+    color: S.me.color,
+    leader: S.me.leader,
+    vote: Number(R.mine.toFixed(1)),
+    rank: R.myRank,
+    seats: seatsMap[S.me.id] || 0,
+    regWon: regWon | 0,
+    won: cr ? !!cr.won : !!R.won,
+    stamp: cr ? cr.stamp : stmp,
+    coalOutcome: cr ? cr.outcome : null,
+    coalPct: cr ? Number(cr.winPct.toFixed(1)) : null,
+    pres: cr ? cr.outcome === "pres" : R.mine >= 50,
+  };
+  const list = arsivler().filter((x) => x && x.id !== entry.id);
+  list.unshift(entry);
+  try {
+    localStorage.setItem(ARSIV_KEY, JSON.stringify(list.slice(0, ARSIV_MAX)));
+  } catch (e) {}
+}
+function arsivSayaci() {
+  const n = arsivler().length;
+  const el = document.getElementById("btn-arsiv");
+  if (el) el.textContent = n ? `Seçim Arşivi · ${n}` : "Seçim Arşivi";
+}
+function arsivAc() {
+  const list = arsivler();
+  let el = document.getElementById("arsiv-kutu");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "arsiv-kutu";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "Seçim Arşivi");
+    document.body.appendChild(el);
+    el.addEventListener("click", (e) => {
+      if (e.target === el || e.target.closest(".rz-kapat")) el.classList.remove("open");
+    });
+  }
+  const toplam = list.length;
+  const zafer = list.filter((x) => x.won).length;
+  const kosk = list.filter((x) => x.pres).length;
+  const rekor = toplam ? Math.max(...list.map((x) => Number(x.vote) || 0)) : 0;
+  const body = toplam
+    ? `<div class="ar-liste">${list
+        .map((x) => {
+          const tar = x.ts
+            ? new Date(x.ts).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" })
+            : "";
+          const tur2 =
+            x.coalOutcome === "pres"
+              ? ` · 2. Tur %${f1(x.coalPct)}`
+              : x.coalOutcome === "key"
+                ? " · Kilit Parti"
+                : "";
+          return `<div class="ar-satir">
+            <div class="ar-sol">
+              <div class="ar-ust"><span class="ar-nokta" style="background:${esc(x.color || "#7a5a0e")}"></span><b>${esc(x.party || "")}</b></div>
+              <small>${esc(x.leader || "")} · ${x.rank}. sıra · ${x.seats} vekil · ${x.regWon}/7 bölge${tur2}</small>
+              <em>${tar}</em>
+            </div>
+            <div class="ar-sag">
+              <span class="ar-oy">%${f1(x.vote || 0)}</span>
+              <span class="ar-damga${x.won ? " win" : ""}">${esc(x.stamp || (x.won ? "ZAFER" : "SONUÇ"))}</span>
+            </div>
+          </div>`;
+        })
+        .join("")}</div>`
+    : `<div class="ar-bos">Henüz tamamlanmış bir kampanya yok. İlk seçiminizi bitirdiğinizde tutanaklar burada saklanır.</div>`;
+  el.innerHTML = `<div class="rz-sayfa">
+    <div class="rz-bas"><span>SEÇİM ARŞİVİ</span><span>${oynananlar().length}/${PARTIES.length} İTTİFAK</span></div>
+    <div class="ar-ozet">
+      <div class="ar-kutu"><b>${toplam}</b><small>KAMPANYA</small></div>
+      <div class="ar-kutu"><b>${zafer}</b><small>ZAFER</small></div>
+      <div class="ar-kutu"><b>${kosk}</b><small>KÖŞK</small></div>
+      <div class="ar-kutu"><b>${toplam ? "%" + f1(rekor) : "—"}</b><small>REKOR OY</small></div>
+    </div>
+    ${body}
+    <button class="btn ghost rz-kapat">Kapat</button>
+  </div>`;
+  requestAnimationFrame(() => el.classList.add("open"));
+}
+const REVIEW_KEY = "secim27-review";
+function degerlendirmeIste() {
+  try {
+    if (localStorage.getItem(REVIEW_KEY)) return;
+    localStorage.setItem(REVIEW_KEY, String(Date.now()));
+    if (window.ReactNativeWebView) {
+      setTimeout(() => {
+        try {
+          window.ReactNativeWebView.postMessage(JSON.stringify({ type: "review" }));
+        } catch (e) {}
+      }, 1800);
+    }
+  } catch (e) {}
+}
+const MAGAZA_BAGLANTISI = "apps.apple.com/app/id6801330512";
 let sonKartVerisi = null;
 function partiAdiById(id) {
   if (S.me.id === id) return S.me.name;
@@ -40487,7 +40810,8 @@ function downloadCard(fmt) {
 }
 function shareResult(fmt) {
   const m = paylasimManseti(evaluateResult());
-  const txt = `SEÇİM 2027 · ${m.l1} ${m.l2}. ${m.alt} #Seçim2027`;
+  const link = MAGAZA_BAGLANTISI ? ` https://${MAGAZA_BAGLANTISI}` : "";
+  const txt = `SEÇİM 2027 · ${m.l1} ${m.l2}. ${m.alt}${link} #Seçim2027`;
   cardBlob((blob) => {
     const file = new File([blob], "secim2027.png", {
       type: "image/png",
