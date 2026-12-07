@@ -15,16 +15,13 @@ Kurgusal bir ittifakı 100 günde sandığa taşıyın. Her karar bir bedel taş
 Haritada projeni seç, sözünü ver, 100 günde sandığa taşı. Her karar bir bedel taşır; ikinci turda koalisyon masası seni bekler.  _(127)_
 
 ## Bu Sürümde Yenilikler (What's New)
-SÜRÜM 1.2
+SÜRÜM 1.3
 
-• Yeni harita görünümü: yapılar, yollar ve bölgeler artık haritada canlı. Projeler haritada yükseliyor, açılışlar töreniyle görünüyor.
-• Proje seçimi baştan yazıldı: "Temel Atma" veya "Proje Sözü" dediğinizde harita açılır, bir bölgeye dokunur ve o bölgeye hangi projeyi götüreceğinizi seçersiniz.
-• Projeler artık farklı sonuç doğuruyor: hastane, fabrika, baraj, konut ve diğerleri farklı seçmen kesimlerini güçlendirir; bölgenin derdine denk gelen proje çok daha etkili olur.
-• Hesap sorulan sözler: verdiğiniz sözün temeli zamanında atılmazsa rakipleriniz ve basın hatırlatır.
-• Açılışların ardından yeni olaylar: ihale tartışması, protesto, fon krizi gölgesinde açılış.
-• Olay kartları yeniden tasarlandı: gravür sahneler, belge görünümü ve özel günler için büyük kapaklar.
-• Mobil okunabilirlik: daha büyük ve net yazılar, daha düzenli kartlar.
-• Yeni olaylar, düzeltilmiş metinler ve genel denge ayarları.
+• Seçim Arşivi eklendi: tamamladığınız tüm kampanyaları, toplam zafer ve Köşk sayınızı, en yüksek oy rekorunuzu ve ittifak geçmişinizi tek ekranda görebilirsiniz.
+• iPad desteği açıldı: geniş ekranda tam harita ve kart görünümü.
+• 5 yeni güncel olay eklendi: Değişim İttifakı için Diploma Düğümü, Siyasetçiye Fon Yasağı, Meclis'te Bütçe Maratonu, Meclis İzleme Komisyonu ve Kur-Faiz Dengesi.
+• Önemli düzeltme: kazanılan rozetler, oynanan ittifak geçmişi ve yazı boyutu tercihi artık uygulama kapatılıp açıldığında kalıcı olarak korunuyor.
+• Arka planda bekleme sonrası kararlılık, çoklu rozet bildirimleri ve görsel okunabilirlik iyileştirmeleri.
 
 ## Açıklama (en çok 4000)
 100 gün. Tek sandık. Söz sende.
@@ -85,6 +82,6 @@ Tüm ittifaklar, liderler ve olaylar kurgusaldır; gerçek siyasi parti ya da ki
 İlk sürüm. İyi seçimler!
 
 ## Ekran Görüntüleri
-store/screenshots/ içinde (6.9", 1290×2796): 01-giris, 02-parti-secimi, 03-gunluk-olay, 04-harita, 05-proje-secimi, 06-anket.
+iPhone (6.5" / 6.9", `store/screenshots/`): 01-giris, 02-parti-secimi, 03-gunluk-olay, 04-harita, 05-proje-secimi, 06-anket.
+iPad (13", 2064×2752, `store/screenshots-ipad/`): 01-giris-ipad, 02-parti-secimi-ipad, 03-gunluk-olay-ipad, 04-harita-ipad.
 Başlıklar: "100 gün, tek sandık" · "Kendi ittifakınızı seçin" · "Her karar bir bedel taşır" · "Bölge bölge desteğinizi büyütün" · "Rakiplerinizi canlı takip edin".
-iPad ekran görüntüsü gerekmez (`supportsTablet: false`).
