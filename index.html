@@ -31291,6 +31291,224 @@ EVENTS.push(
       },
     ],
   },
+  {
+    id: "eco_fon_yasak",
+    cat: "SKANDAL",
+    once: true,
+    minDay: 60,
+    maxDay: 15,
+    title: "Siyasetçiye Fon Yasağı",
+    body: "Fon krizinde soruşturma büyüdü: yeni tutuklama dalgalarıyla birlikte kriz öncesi çıkış yapan bazı eski bürokrat ve siyasetçilerin adları kulislere sızdı. Şimdi Meclis'te yeni bir teklif var: görevdeki tüm siyasetçilere ve üst düzey kamu yöneticilerine yatırım fonu yasağı.",
+    partyBody: {
+      devlet:
+        "Fon krizinde soruşturma büyüdü, yeni tutuklamalar gündemde. Kriz öncesi çıkış yapan bazı eski bürokrat ve siyasetçilerin adları kulislere sızdı. Şimdi aktif siyasetçilere ve üst düzey kamu görevlilerine yatırım fonu yasağı getirilmesi masada; kendi kadrolarınızdan sessiz bir direnç var.",
+    },
+    opts: [
+      {
+        t: "Yasağı kayıtsız şartsız destekle, mal varlığı şeffaflığı iste",
+        d: "Kamuoyu güveni artar ama kendi kurmaylarınız ve bağışçı çevresi huzursuz olur.",
+        fx: {
+          oy: 0.52,
+          med: 4,
+          sos: 4,
+          sad: -3,
+          but: -4,
+        },
+        incFx: {
+          sad: -2,
+          mut: 2,
+        },
+      },
+      {
+        t: "Sadece ekonomi yönetimine sınırlı yasak öner, geniş yasak gereksiz de",
+        d: "Parti içini yatıştırır ama rakipler 'kimi koruyorsunuz?' diye yüklenir.",
+        fx: {
+          oy: 0.12,
+          sad: 3,
+          med: -2,
+          sos: -3,
+          but: 2,
+        },
+      },
+      {
+        t: "Yasağı geç, asıl sorumluların yargılanmasını ve zararın tahsilini öne çıkar",
+        d: "Mağdurların öfkesine seslenir, tartışmayı kişisel yasaktan çıkarır.",
+        fx: {
+          oy: 0.44,
+          mut: 3,
+          med: 2,
+          sos: 2,
+          reg: {
+            mar: 1.0,
+            ege: 0.8,
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: "eco_butce_maraton",
+    cat: "EKONOMİ",
+    once: true,
+    minDay: 78,
+    maxDay: 22,
+    title: "Meclis'te Bütçe Maratonu",
+    body: "2027 bütçe görüşmeleri Meclis Genel Kurulu'nda sabaha kadar sürüyor. Kürsülerde rakamlar çarpışıyor: bir yanda vergi yükü ve memur-emekli ödenekleri, diğer yanda bütçe açığı uyarısı. Kameralar grup konuşmanıza kilitlendi.",
+    partyBody: {
+      devlet:
+        "2027 bütçe görüşmeleri Meclis'te sabaha kadar sürüyor. Maliye 'disiplini bozarsak piyasalar sarsılır' diyor, teşkilat ise 'seçim öncesi ödenekleri açmadan sandık zor' baskısı yapıyor. Son söz sizde.",
+    },
+    opts: [
+      {
+        t: "Emekli, memur ve sosyal destek kalemlerini büyütmeyi savun",
+        d: "Sokakta güçlü karşılık bulur ama 'kaynak nerede?' sorusu peşinizi bırakmaz.",
+        partyD: {
+          devlet: "Seçim bütçesi tabanı rahatlatır ama kasa ve piyasa dengesi zorlanır.",
+        },
+        fx: {
+          oy: 0.56,
+          mut: 4,
+          sos: 3,
+          med: -1,
+        },
+        incFx: {
+          but: -7,
+          med: -1,
+        },
+        oppFx: {
+          but: -2,
+        },
+      },
+      {
+        t: "Sıkı mali disiplin ve israf kesintisi paketi açıkla",
+        d: "Ekonomi çevreleri ve merkez seçmen alkışlar ama dar gelirli soğuk kalır.",
+        fx: {
+          oy: 0.34,
+          med: 4,
+          mut: -2,
+          but: 4,
+          reg: {
+            mar: 1.0,
+            ica: 0.7,
+          },
+        },
+      },
+      {
+        t: "Kürsüde sert polemik aç, bütçeyi sembolik kalemler üzerinden vur",
+        d: "Akşam haberlerinde başlık olur ama seçmen somut çözüm duymaz.",
+        fx: {
+          oy: 0.28,
+          sos: 6,
+          sad: 4,
+          med: 1,
+          mut: -1,
+        },
+      },
+    ],
+  },
+  {
+    id: "siy_izleme_kom",
+    cat: "TOPLUM",
+    once: true,
+    minDay: 72,
+    maxDay: 20,
+    title: "Meclis İzleme Komisyonu",
+    body: "Meclis'te toplumsal barış ve güvenlik sürecini takip etmek üzere kurulan İzleme Komisyonu ilk raporuna hazırlanıyor. Tartışma bir anda seçim gündeminin ortasına oturdu: bir kesim 'tarihî fırsat' diyor, diğer kesim 'kırmızı çizgiler aşılıyor' tepkisi veriyor.",
+    opts: [
+      {
+        t: "Komisyona tam destek ver, şeffaf ve kalıcı çözüm vurgusu yap",
+        d: "Doğu ve Güneydoğu'da güçlü karşılık bulur ama milliyetçi hassasiyetleri tetikler.",
+        fx: {
+          oy: 0.38,
+          mut: 3,
+          med: 2,
+          sad: -2,
+          reg: {
+            dog: 2.2,
+            gdo: 2.8,
+            ica: -1.2,
+            kar: -1.1,
+          },
+        },
+      },
+      {
+        t: "Kırmızı çizgi koy: 'Güvenlikten ve üniter ilkelerden taviz yok'",
+        d: "İç Anadolu ve Karadeniz'de alkış alır ama bölgedeki ılımlı seçmeni uzaklaştırır.",
+        fx: {
+          oy: 0.4,
+          sad: 4,
+          sos: 3,
+          reg: {
+            ica: 1.8,
+            kar: 1.7,
+            dog: -1.6,
+            gdo: -2.2,
+          },
+        },
+      },
+      {
+        t: "Meclis denetimi ve toplumsal mutabakat şartıyla temkinli destek ver",
+        d: "İki tarafı da tamamen küstürmez ama sert kanatlar 'net değilsiniz' der.",
+        fx: {
+          oy: 0.32,
+          mut: 2,
+          med: 3,
+          sad: -1,
+        },
+      },
+    ],
+  },
+  {
+    id: "eco_kur_faiz",
+    cat: "EKONOMİ",
+    once: true,
+    minDay: 68,
+    maxDay: 18,
+    title: "Kur Baskısı mı, Alım Gücü mü?",
+    body: "Enflasyon rakamları ve Merkez Bankası'nın faiz kararı aynı haftaya denk geldi. Sanayici ve ihracatçılar 'yüksek faiz ve düşük kur bizi boğuyor' diye bildiri yayımladı; diğer yanda hanehalkı yeni bir kur sıçraması ve zam dalgasından korkuyor.",
+    opts: [
+      {
+        t: "Sıkı para politikasını ve TL'nin değerini savun: 'Yeni zam dalgasına geçit yok'",
+        d: "Tasarruf sahibi ve sabit gelirli nefes alır ama sanayi kentlerinde tepki büyür.",
+        fx: {
+          oy: 0.44,
+          mut: 3,
+          med: 3,
+          reg: {
+            mar: 0.9,
+            akd: 0.8,
+            ege: -0.6,
+          },
+        },
+      },
+      {
+        t: "İhracatçı ve KOBİ için selektif kredi ve kur dengesi sözü ver",
+        d: "Üretim bölgelerinde alkışlanır, bağış akışı rahatlar ama 'enflasyon hortlar' eleştirisi gelir.",
+        fx: {
+          oy: 0.36,
+          but: 5,
+          med: -1,
+          mut: -1,
+          reg: {
+            ege: 1.4,
+            mar: 1.1,
+            ica: 0.9,
+          },
+        },
+      },
+      {
+        t: "Faiz tartışmasını bırak, doğrudan gıda ve kira enflasyonuna müdahale öner",
+        d: "Sokaktaki seçmenin gerçek derdine dokunur ama piyasa çevreleri popülist bulur.",
+        fx: {
+          oy: 0.5,
+          mut: 4,
+          sos: 4,
+          med: -2,
+          but: -3,
+        },
+      },
+    ],
+  },
 );
 const REGION_KEYS = {
   mar: "Marmara",
