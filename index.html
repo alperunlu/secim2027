@@ -8103,16 +8103,17 @@ body:has(#screen-end.active) .notice {
   padding-bottom: 0.6rem;
 }
 .tl-alt {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.55rem;
   width: min(calc(100% - 1.6rem), 19rem);
   margin: 0.7rem auto 0;
 }
 .tl-alt .km-sifirla {
   margin: 0;
-  flex: 0 1 auto;
+  width: 100%;
+  padding: 0.5rem 0.4rem;
+  white-space: nowrap;
 }
 
 /* ---- Kampanya molası (menü) ---- */
@@ -9951,7 +9952,6 @@ body:has(#screen-end.active) .notice {
     <div class="tl-alt">
       <button class="km-sifirla" id="btn-rozet" onclick="rozetAc()">Rozetler</button>
       <button class="km-sifirla" id="btn-arsiv" onclick="arsivAc()">Seçim Arşivi</button>
-      <button class="km-sifirla" onclick="ipucSifirla()" hidden>İpuçlarını sıfırla</button>
     </div>
   </div>
 </section>
@@ -33564,7 +33564,7 @@ function duraklatAc() {
       ).join("")}</span></div>
       <div class="dk-linkler">
         <button id="dk-rozet">Rozetler</button>
-        <button id="dk-ipuc" hidden>İpuçlarını sıfırla</button>
+        <button id="dk-arsiv">Seçim Arşivi</button>
       </div>
       <button class="btn ghost" id="dk-cik">Ana Menüye Dön</button>
       <div class="dk-not">Kampanyanız kaydedilir, kaldığınız günden devam edersiniz.</div>
@@ -33581,7 +33581,7 @@ function duraklatAc() {
       };
     });
     el.querySelector("#dk-rozet").onclick = rozetAc;
-    el.querySelector("#dk-ipuc").onclick = ipucSifirla;
+    el.querySelector("#dk-arsiv").onclick = arsivAc;
     el.querySelector("#dk-cik").onclick = () => {
       duraklatKapat();
       quitToTitle();
@@ -39698,9 +39698,8 @@ function rozetKazan(id) {
   setTimeout(() => notice("ROZET KAZANILDI · " + r.ad.toLocaleUpperCase("tr")), 900);
 }
 function rozetSayaci() {
-  const n = Object.keys(rozetler()).filter((k) => ROZETLER.some((r) => r.id === k)).length;
   const el = document.getElementById("btn-rozet");
-  if (el) el.textContent = `Rozetler · ${n}/${ROZETLER.length}`;
+  if (el) el.textContent = "Rozetler";
 }
 function rozetAc() {
   const o = rozetler();
@@ -40677,9 +40676,8 @@ function arsivKaydet(R, stmp, regWon, SEAT) {
   } catch (e) {}
 }
 function arsivSayaci() {
-  const n = arsivler().length;
   const el = document.getElementById("btn-arsiv");
-  if (el) el.textContent = n ? `Seçim Arşivi · ${n}` : "Seçim Arşivi";
+  if (el) el.textContent = "Seçim Arşivi";
 }
 function arsivAc() {
   const list = arsivler();
