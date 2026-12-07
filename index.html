@@ -724,7 +724,7 @@ textarea {
   left: 0;
   right: 0;
   height: 52px;
-  background: #000;
+  background: #0a0b0d;
   z-index: 50;
   pointer-events: none;
 }
@@ -772,8 +772,8 @@ textarea {
     radial-gradient(circle at 50% 36%, rgba(179, 39, 59, 0.16), transparent 68%),
     radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.4), transparent 76%);
   box-shadow:
-    0 0 70px rgba(179, 39, 59, 0.2),
-    inset 0 0 44px rgba(0, 0, 0, 0.55);
+    0 10px 28px rgba(10, 11, 13, 0.45),
+    inset 0 0 28px rgba(10, 11, 13, 0.45);
   animation: sealIn 0.75s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 .countdown-seal::before {
@@ -873,13 +873,18 @@ textarea {
   padding: 0.85rem 2.2rem;
   cursor: pointer;
   margin-top: 2rem;
-  transition: all 0.25s;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
   position: relative;
   min-height: 50px;
 }
 .btn:hover {
   background: linear-gradient(180deg, #4a3822, #2c2014);
-  box-shadow: 0 0 24px rgba(201, 162, 39, 0.25);
+  box-shadow: 0 4px 14px rgba(10, 11, 13, 0.32);
   color: #f0e2b0;
 }
 .btn:focus-visible {
@@ -1222,9 +1227,9 @@ body.phase-final #hud-strip {
   border-color: #9fd08a;
 }
 .tab-badge.trend-down {
-  background: #4a2424;
-  color: var(--red-bright);
-  border-color: var(--red-bright);
+  background: #6b1d26;
+  color: #fff3ec;
+  border-color: #d97a84;
 }
 #screen-game.active {
   display: flex;
@@ -1327,7 +1332,7 @@ body.phase-final #tabbar {
   top: 0.1rem;
   right: 22%;
   background: var(--red-bright);
-  color: #fff;
+  color: #f5eedc;
   font-size: 0.69rem;
   border-radius: 8px;
   padding: 0.05rem 0.35rem;
@@ -1443,10 +1448,10 @@ body.phase-final .dossier {
   font-size: 1rem;
 }
 .dossier-body .brief {
-  font-style: italic;
+  font-style: normal;
   color: var(--cream-dim);
-  border-left: 3px solid var(--gold-dim);
-  padding-left: 1rem;
+  border: 1px solid rgba(43, 35, 24, 0.18);
+  padding: 0.75rem 0.9rem;
   margin-bottom: 0.8rem;
 }
 .dossier.compact .dossier-head {
@@ -2539,8 +2544,10 @@ body.phase-final .panel {
   cursor: pointer;
 }
 #proje-karti .pk-satir:disabled {
-  opacity: 0.45;
-  cursor: default;
+  background: rgba(43, 35, 24, 0.06);
+  color: rgba(43, 35, 24, 0.42);
+  border-color: rgba(43, 35, 24, 0.15);
+  cursor: not-allowed;
 }
 #proje-karti .pk-satir.dert {
   border-color: var(--atlas-murekkep);
@@ -3673,8 +3680,8 @@ body.phase-final .panel {
 }
 .brief {
   color: var(--atlas-murekkep-2) !important;
-  background: rgba(43, 35, 24, 0.05) !important;
-  border-left: 3px solid var(--atlas-kizil) !important;
+  background: rgba(43, 35, 24, 0.035) !important;
+  border: 1px solid rgba(43, 35, 24, 0.18) !important;
 }
 .brief b,
 .brief strong {
@@ -3975,7 +3982,7 @@ body.phase-final .panel {
 }
 .brk-tag {
   background: #c9384a;
-  color: #fff;
+  color: #f5eedc;
   padding: 0.45rem 0.6rem;
   letter-spacing: 0.16em;
   font-weight: bold;
@@ -4604,7 +4611,7 @@ body.phase-final .panel {
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.4em;
-  color: #fff;
+  color: #f5eedc;
   background: var(--red);
   padding: 0.3rem 0.9rem;
   animation: pulse 1s infinite alternate;
@@ -5404,8 +5411,8 @@ body,
   color: var(--neg);
 }
 .dossier-body .brief {
-  border-left: 3px solid var(--gold-dim);
-  background: linear-gradient(90deg, var(--gold-wash), transparent 60%);
+  border: 1px solid rgba(43, 35, 24, 0.18);
+  background: rgba(43, 35, 24, 0.035);
   padding: var(--sp-2) var(--sp-4);
 }
 .stamp-gizli,
@@ -6507,7 +6514,7 @@ h1, h2, h3, .dossier-title, #d-title, #end-title {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  border-left: 3px solid #4f6b3a;
+  border: 1px solid rgba(79, 107, 58, 0.35);
   padding: 0.45rem 0.7rem;
   margin: 0 0 1rem;
   background: rgba(79, 107, 58, 0.08);
@@ -6713,6 +6720,7 @@ h1, h2, h3, .dossier-title, #d-title, #end-title {
   font-size: 1.15rem;
   color: var(--ad-murekkep);
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 .ar-kutu small {
   display: block;
@@ -6779,6 +6787,7 @@ h1, h2, h3, .dossier-title, #d-title, #end-title {
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--ad-murekkep);
+  font-variant-numeric: tabular-nums;
 }
 .ar-damga {
   display: inline-block;
@@ -8763,10 +8772,11 @@ body:has(#screen-end.active) .notice {
   margin-top: 0.34rem;
   padding-top: 0.3rem;
   border-top: 1.5px solid var(--ad-murekkep);
-  font-family: var(--mono);
-  font-size: 0.69rem;
-  letter-spacing: 0.06em;
-  color: var(--ad-murekkep-2);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  color: rgba(43, 35, 24, 0.72);
   white-space: nowrap;
 }
 #dossier .stamp-gizli {
@@ -9951,7 +9961,7 @@ body:has(#screen-end.active) .notice {
                 onclick="setSex('k')">KADIN</button>
       </div>
     </div>
-    <button class="btn" id="name-go">İleri →</button>
+    <button class="btn" id="name-go">İleri</button>
   </div>
 </section>
 
@@ -10129,7 +10139,7 @@ body:has(#screen-end.active) .notice {
     <h2 id="end-title">-</h2>
     <p id="end-text">-</p>
         <div id="end-seats"></div>
-    <div class="share-card-wrap"><canvas id="share-canvas" width="1080" height="1080"></canvas></div>
+    <div class="share-card-wrap"><canvas id="share-canvas" width="1080" height="1080" aria-label="Seçim sonucu paylaşım kartı"></canvas></div>
     <div class="end-actions">
       <button class="btn end-share" id="btn-share" onclick="shareResult()">Sonucu Paylaş</button>
       <button class="btn ghost" onclick="shareResult('hikaye')">Hikâye Boyutu</button>
@@ -35645,7 +35655,7 @@ function kapakAsamasi() {
   const brief = body.querySelector(".brief");
   if (!dos || !brief) return;
   dos.classList.add("kapak-asama");
-  brief.insertAdjacentHTML("afterend", '<button class="btn kapak-devam" id="kapak-devam">Karar Ver →</button>');
+  brief.insertAdjacentHTML("afterend", '<button class="btn kapak-devam" id="kapak-devam">Karar Ver</button>');
   document.getElementById("kapak-devam").onclick = () => {
     haptic(8);
     sfx("paper");
